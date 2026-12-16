@@ -1,0 +1,25 @@
+# Exact tools and common checks. Start with `mise trust && mise install`.
+[tools]
+go = "1.25.8"
+terraform = "1.17.1"
+golangci-lint = "2.16.0"
+
+[tasks.setup]
+description = "Download the modules pinned by go.sum"
+run = "go mod download"
+
+[tasks.test]
+description = "Run unit and fake-API acceptance tests"
+run = ["make test", "make testacc"]
+
+[tasks.lint]
+description = "Run static checks and verify generated documentation"
+run = ["go vet ./...", "make lint", "make docs-check"]
+
+[tasks.check]
+description = "Run the same safe checks as CI"
+depends = ["lint", "test"]
+
+[tasks.fmt]
+description = "Format Go source"
+run = "gofmt -s -w ."
